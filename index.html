@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aurora | High-End Aesthetic Nail & Beauty Bar</title>
+    
+    <!-- Google Fonts: Inter for elegant structure, Oswald for high-impact bold condensed look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --skims-nude-light: #F7F5F0;
+            --skims-nude-mid: #E3DDD3;
+            --skims-taupe: #8C8275;
+            --skims-charcoal: #121212;
+            --skims-sand: #EBE5DB;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(140, 130, 117, 0.15);
+            
+            /* Apple-Style Fluid Bezier Curve */
+            --transition-apple: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--skims-nude-light);
+            color: var(--skims-charcoal);
+            overflow-x: hidden;
+            width: 100%;
+            line-height: 1.6;
+        }
+
+        body.modal-active {
+            overflow: hidden;
+        }
+
+        #progress {
+            position: fixed;
+            top: 0; left: 0; height: 3px;
+            background: var(--skims-charcoal);
+            z-index: 10000;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Condensed Ultra-bold Typographic Aesthetic (Inspired by reference) */
+        h1, h2, h3, .brand-logo, .condensed-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+        }
+
+        p {
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        .section-padding { padding: 120px 8%; }
+
+        /* --- Navigation: Modern Glassmorphic Apple-style --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5000;
+            transition: var(--transition-apple);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(247, 245, 240, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 8%;
+            border-bottom: 1px solid rgba(18, 18, 18, 0.05);
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--skims-charcoal);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition-apple);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background-color: var(--skims-charcoal);
+            transition: var(--transition-apple);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .brand-logo {
+            font-size: 28px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--skims-charcoal);
+            text-decoration: none;
+        }
+
+        /* --- Hero Section: Clean & Symmetrical --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--skims-sand);
+            padding: 0 8%;
+        }
+
+        .hero-img {
+            position: absolute;
+            right: 0; top: 0;
+            width: 55%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=2070&auto=format&fit=crop') center/cover;
+            filter: sepia(15%) contrast(1.02) brightness(0.95);
+            z-index: 1;
+        }
+
+        .hero-text {
+            width: 100%;
+            max-width: 650px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero h1 { 
+            font-size: clamp(3.5rem, 8vw, 7rem); 
+            line-height: 0.85; 
+            margin-bottom: 24px;
+            color: var(--skims-charcoal);
+        }
+        
+        .hero p { 
+            max-width: 420px; 
+            margin-bottom: 40px; 
+            font-size: 15px; 
+            color: #4a453f; 
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 48px;
+            background: var(--skims-charcoal);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            text-align: center;
+            transition: var(--transition-apple);
+            border: 1px solid var(--skims-charcoal);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--skims-charcoal);
+            transform: scale(1.02);
+        }
+
+        /* --- Marquee --- */
+        .marquee {
+            background: var(--skims-charcoal);
+            color: var(--white);
+            padding: 20px 0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .marquee-content { display: flex; animation: scroll-marquee 25s linear infinite; }
+        .marquee-item { 
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            margin: 0 40px; 
+            white-space: nowrap; 
+        }
+
+        @keyframes scroll-marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- Premium Interactive Services Section --- */
+        .services-section {
+            background-color: var(--skims-nude-light);
+            text-align: center;
+        }
+
+        .services-section .section-header {
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--skims-taupe);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .services-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Apple Segment Controller Style */
+        .segment-container {
+            display: inline-flex;
+            background: rgba(18, 18, 18, 0.04);
+            padding: 6px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid rgba(18, 18, 18, 0.02);
+            backdrop-filter: blur(5px);
+        }
+
+        .segment-tab {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 25px;
+            color: var(--skims-taupe);
+            transition: var(--transition-apple);
+        }
+
+        .segment-tab.active {
+            background: var(--white);
+            color: var(--skims-charcoal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        /* Glassmorphism Menu List */
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .menu-category-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: var(--transition-apple);
+        }
+
+        .menu-category-content.active {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 40px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-apple);
+            text-align: left;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(140, 130, 117, 0.22);
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .card-title {
+            font-size: 24px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+            padding-bottom: 12px;
+            color: var(--skims-charcoal);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 14px;
+            transition: var(--transition-apple);
+            padding: 4px 0;
+        }
+
+        .menu-item:hover {
+            transform: translateX(4px);
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: var(--skims-charcoal);
+        }
+
+        .item-leader {
+            flex-grow: 1;
+            border-bottom: 1px dotted rgba(18, 18, 18, 0.15);
+            margin: 0 15px;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 16px;
+            color: var(--skims-charcoal);
+        }
+
+        .menu-note {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--skims-taupe);
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* --- Category Grid --- */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .cat-item {
+            height: 75vh;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--skims-sand);
+        }
+
+        .cat-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        
+        .cat-label { 
+            position: absolute; 
+            bottom: 40px; 
+            left: 40px; 
+            color: var(--white); 
+            z-index: 10;
+        }
+
+        .cat-label h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .cat-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(18,18,18,0.4) 0%, rgba(18,18,18,0) 60%);
+            z-index: 1;
+        }
+
+        /* --- Policy Section (Modal Formats) --- */
+        .policy-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            padding: 20px;
+        }
+
+        .policy-modal-card {
+            background: rgba(247, 245, 240, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(18, 18, 18, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: modalScaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalScaleUp {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .policy-modal-header {
+            padding: 30px 40px 20px;
+            border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .policy-modal-header h2 {
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: var(--skims-charcoal);
+        }
+
+        .policy-modal-close-btn {
+            background: transparent;
+            border: none;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--skims-charcoal);
+            transition: var(--transition-apple);
+        }
+
+        .policy-modal-close-btn:hover {
+            transform: scale(1.1);
+            color: var(--skims-taupe);
+        }
+
+        .policy-modal-body {
+            padding: 30px 40px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .policy-modal-footer {
+            padding: 20px 40px 30px;
+            border-top: 1px solid rgba(18, 18, 18, 0.08);
+            text-align: right;
+        }
+
+        .policy-container {
+            display: flex;
+            flex-direction: row;
+            gap: 80px;
+        }
+
+        .policy-nav {
+            width: 240px;
+            position: sticky;
+            top: 130px;
+            height: fit-content;
+        }
+
+        .policy-nav h4 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .policy-nav ul { list-style: none; }
+        .policy-nav li { margin-bottom: 20px; }
+        
+        .policy-nav a { 
+            text-decoration: none; 
+            color: var(--skims-taupe); 
+            font-size: 11px; 
+            font-weight: 600;
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            transition: var(--transition-apple);
+            display: inline-block;
+        }
+        
+        .policy-nav a.active { 
+            color: var(--skims-charcoal); 
+            border-left: 2px solid var(--skims-charcoal); 
+            padding-left: 15px; 
+        }
+
+        .policy-content { flex: 1; width: 100%; }
+        
+        .policy-block { 
+            margin-bottom: 60px; 
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .policy-block h3 { 
+            margin-bottom: 24px; 
+            font-size: 32px; 
+            border-bottom: 1px solid var(--skims-nude-mid); 
+            padding-bottom: 15px;
+        }
+
+        .policy-block p {
+            font-size: 15px;
+            margin-bottom: 20px;
+            color: #4a453f;
+        }
+
+        .policy-block ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .policy-block li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #4a453f;
+        }
+
+        .policy-block li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--skims-taupe);
+        }
+
+        /* --- Newsletter --- */
+        .newsletter { 
+            background: var(--skims-sand); 
+            text-align: center; 
+            padding: 120px 5%; 
+        }
+
+        .newsletter h2 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 15px;
+        }
+
+        .input-group { 
+            max-width: 450px; 
+            margin: 40px auto 0 auto; 
+            display: flex; 
+            border-bottom: 1px solid var(--skims-charcoal); 
+            transition: var(--transition-apple);
+        }
+
+        .input-group:focus-within {
+            border-bottom-width: 2px;
+        }
+
+        .newsletter input { 
+            flex: 1; 
+            padding: 16px 8px; 
+            background: transparent; 
+            border: none; 
+            outline: none; 
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--skims-charcoal);
+        }
+
+        .newsletter button { 
+            background: none; 
+            border: none; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            cursor: pointer; 
+            font-size: 11px;
+            padding: 0 10px;
+            color: var(--skims-charcoal);
+            transition: var(--transition-apple);
+        }
+
+        .newsletter button:hover {
+            transform: translateX(4px);
+        }
+
+        /* --- Footer --- */
+        footer { 
+            background: var(--skims-charcoal); 
+            color: var(--skims-nude-light); 
+            padding: 100px 8% 50px; 
+            position: relative;
+        }
+
+        .footer-logo {
+            font-size: 48px;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            color: var(--white);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        footer h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            font-size: 13px;
+            text-decoration: none;
+            color: rgba(247, 245, 240, 0.45);
+            transition: var(--transition-apple);
+            display: inline-block;
+        }
+
+        footer a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 40px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-bottom-links span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(247, 245, 240, 0.25);
+            cursor: pointer;
+            transition: var(--transition-apple);
+        }
+
+        .footer-bottom-links span:hover {
+            color: rgba(247, 245, 240, 0.6);
+        }
+
+        .copyright-text {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(247, 245, 240, 0.15);
+        }
+
+        .location-tag {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .location-tag .line {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .location-text {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(247, 245, 240, 0.25);
+        }
+
+        /* --- MOBILE SPECIFIC FIXES --- */
+        @media (max-width: 991px) {
+            .policy-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .policy-nav {
+                position: relative;
+                width: 100%;
+                top: 0;
+                border-bottom: 1px solid var(--skims-nude-mid);
+                padding-bottom: 15px;
+            }
+
+            .policy-nav ul {
+                display: flex;
+                overflow-x: auto;
+                gap: 20px;
+                padding-bottom: 10px;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .policy-nav li {
+                margin-bottom: 0;
+            }
+
+            .policy-nav a.active {
+                border-left: none;
+                border-bottom: 2px solid var(--skims-charcoal);
+                padding-left: 0;
+                padding-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 80px 5%; }
+            nav { padding: 20px 5%; }
+            .nav-links { gap: 15px; }
+            .brand-logo { font-size: 22px; }
+            
+            .hero-img { width: 100%; opacity: 0.25; }
+            .hero-text { text-align: center; }
+            .hero p { margin: 0 auto 30px; }
+
+            .segment-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                border-radius: 15px;
+                padding: 4px;
+            }
+
+            .segment-tab {
+                padding: 10px 8px;
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .glass-card {
+                padding: 24px 20px;
+            }
+
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-bottom-links { justify-content: center; }
+            .location-tag { justify-content: center; }
+            .policy-modal-card { padding: 10px; }
+            .policy-modal-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+
+    <!-- On-Entry Luxury Glassmorphic Policy Modal Overlay -->
+    <div id="policyModal" class="policy-modal-overlay">
+        <div class="policy-modal-card">
+            <div class="policy-modal-header">
+                <h2>Salon Policies</h2>
+                <button class="policy-modal-close-btn" onclick="closePolicyModal()">&times;</button>
+            </div>
+            <div class="policy-modal-body">
+                <main class="policy-content">
+                    <div class="policy-block" id="appointment">
+                        <h3>Salon Welcome & Appointments</h3>
+                        <p>Welcome to <strong>Aurora</strong>. We are committed to providing a professional, relaxing, and luxury beauty experience for every client.</p>
+                        <ul>
+                            <li>Appointments can be booked online via our portal or direct inquiry.</li>
+                            <li>A confirmation message will be sent prior to your scheduled time.</li>
+                            <li>Please arrive 10-15 minutes early. Late arrivals may result in streamlined treatment offerings.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-block" id="deposit">
+                        <h3>Deposit Policy</h3>
+                        <p>A non-refundable deposit is required to secure all service reservations.</p>
+                        <ul>
+                            <li>Deposits are deducted directly from your final service cost.</li>
+                            <li>Appointments cannot be held without a confirmed payment receipt.</li>
+                            <li>Transferable only with the required minimum notice period.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-block" id="cancel">
+                        <h3>Cancellation & Rescheduling</h3>
+                        <p>We kindly request any changes be submitted at least 24 hours in advance.</p>
+                        <ul>
+                            <li>Late cancellations forfeit the deposited amount.</li>
+                            <li>Same-day modifications may be subject to a nominal reservation fee.</li>
+                            <li>Frequent missed appointments will require upfront prepayment.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-block" id="health">
+                        <h3>Health, Safety & Hygiene</h3>
+                        <p>Our sanitization practices are rigorous, continuous, and absolute.</p>
+                        <ul>
+                            <li>All premium metal tools undergo clinical-grade sterilization.</li>
+                            <li>Single-use files and materials are securely disposed of post-service.</li>
+                            <li>Please advise your technician of any ingredient or cosmetic sensitivities before treatment.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-block" id="payment">
+                        <h3>Payment & Security</h3>
+                        <p>We facilitate secure, seamless premium transactions for your absolute peace of mind.</p>
+                        <ul>
+                            <li>Accepted methods: Secure Electronic Funds Transfers (EFT), Card, or approved digital payments.</li>
+                            <li>All financial profiles are kept strictly confidential and secure.</li>
+                        </ul>
+                    </div>
+                </main>
+            </div>
+            <div class="policy-modal-footer">
+                <a href="javascript:void(0)" class="cta-button" onclick="closePolicyModal()" style="padding: 14px 32px;">Close & Accept</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-links">
+            <a href="#services">Menu</a>
+            <a href="javascript:void(0)" onclick="openPolicyModal()">Policies</a>
+        </div>
+        <a href="#" class="brand-logo">Aurora</a>
+        <div class="nav-links">
+            <a href="#services">Book</a>
+            <a href="#newsletter">Inquire</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-img"></div>
+        <div class="hero-text">
+            <span class="section-tag">Aesthetic Sophistication</span>
+            <h1>Artisan <br>Sculpting. <br>Flawless Form.</h1>
+            <p>Second-skin precision designed for modern beauty. Merging luxury nail architecture with clinical detail.</p>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span class="marquee-item">Professional</span>
+            <span class="marquee-item">Luxury Experience</span>
+            <span class="marquee-item">Hygienic Excellence</span>
+            <span class="marquee-item">Artisanal Designs</span>
+            <span class="marquee-item">Professional</span>
+            <span class="marquee-item">Luxury Experience</span>
+            <span class="marquee-item">Hygienic Excellence</span>
+            <span class="marquee-item">Artisanal Designs</span>
+        </div>
+    </div>
+
+    <!-- NEW INTERACTIVE SERVICES MENU SECTION -->
+    <section class="section-padding services-section" id="services">
+        <div class="services-section-wrapper">
+            <div class="section-header">
+                <span class="section-tag">THE REPERTOIRE</span>
+                <h2>Sculpted Services</h2>
+                <p>Pure artistry engineered for ultimate hand and foot aesthetic design.</p>
+            </div>
+
+            <!-- Apple-Style Segmented Tab Controller -->
+            <div class="segment-container">
+                <button class="segment-tab active" onclick="switchCategory(event, 'nails-gel')">Gel X</button>
+                <button class="segment-tab" onclick="switchCategory(event, 'nails-acrylic')">Acrylic</button>
+                <button class="segment-tab" onclick="switchCategory(event, 'overlays')">Overlays</button>
+                <button class="segment-tab" onclick="switchCategory(event, 'pedicures')">Pedicure</button>
+                <button class="segment-tab" onclick="switchCategory(event, 'extras')">Extras</button>
+            </div>
+
+            <!-- Interactive Menu Cards -->
+            <div class="menu-container">
+                
+                <!-- Gel X with Tips -->
+                <div id="nails-gel" class="menu-category-content active">
+                    <div class="glass-card">
+                        <h3 class="card-title">Gel X with Tips</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item"><span class="item-name">Short</span><span class="item-leader"></span><span class="item-price">R170</span></div>
+                            <div class="menu-item"><span class="item-name">Medium</span><span class="item-leader"></span><span class="item-price">R190</span></div>
+                            <div class="menu-item"><span class="item-name">Long</span><span class="item-leader"></span><span class="item-price">R210</span></div>
+                            <div class="menu-item"><span class="item-name">Extra Long</span><span class="item-leader"></span><span class="item-price">R230</span></div>
+                            <div class="menu-item"><span class="item-name">XXLong</span><span class="item-leader"></span><span class="item-price">R250</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acrylic with Tips -->
+                <div id="nails-acrylic" class="menu-category-content">
+                    <div class="glass-card">
+                        <h3 class="card-title">Acrylic with Tips</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item"><span class="item-name">Short</span><span class="item-leader"></span><span class="item-price">R200</span></div>
+                            <div class="menu-item"><span class="item-name">Medium</span><span class="item-leader"></span><span class="item-price">R250</span></div>
+                            <div class="menu-item"><span class="item-name">Long</span><span class="item-leader"></span><span class="item-price">R300</span></div>
+                            <div class="menu-item"><span class="item-name">Extra Long</span><span class="item-leader"></span><span class="item-price">R350</span></div>
+                            <div class="menu-item"><span class="item-name">XXLong</span><span class="item-leader"></span><span class="item-price">R400</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overlays -->
+                <div id="overlays" class="menu-category-content">
+                    <div class="glass-card">
+                        <h3 class="card-title">Overlays & Colour</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item"><span class="item-name">Gel Overlay Without Tips</span><span class="item-leader"></span><span class="item-price">R150</span></div>
+                            <div class="menu-item"><span class="item-name">Acrylic Overlay</span><span class="item-leader"></span><span class="item-price">R160</span></div>
+                            <div class="menu-item"><span class="item-name">Colourgel</span><span class="item-leader"></span><span class="item-price">R100</span></div>
+                            <div class="menu-item"><span class="item-name">Buff and Shine</span><span class="item-leader"></span><span class="item-price">R100</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pedicure -->
+                <div id="pedicures" class="menu-category-content">
+                    <div class="glass-card">
+                        <h3 class="card-title">Pedicure</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item"><span class="item-name">Gel Overlay</span><span class="item-leader"></span><span class="item-price">R150</span></div>
+                            <div class="menu-item"><span class="item-name">Gel Overlay (Tips)</span><span class="item-leader"></span><span class="item-price">R180</span></div>
+                            <div class="menu-item"><span class="item-name">Acrylic Overlay</span><span class="item-leader"></span><span class="item-price">R150</span></div>
+                            <div class="menu-item"><span class="item-name">Acrylic Overlay (Tips)</span><span class="item-leader"></span><span class="item-price">R180</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extras -->
+                <div id="extras" class="menu-category-content">
+                    <div class="glass-card">
+                        <h3 class="card-title">Artisan Customizations</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item"><span class="item-name">Nail Drawings</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">Charms</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">Aural Design</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">3D Design</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">Ombre</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">Cateye Gel</span><span class="item-leader"></span><span class="item-price"></span></div>
+                            <div class="menu-item"><span class="item-name">Glitter</span><span class="item-leader"></span><span class="item-price"></span></div>
+                        </div>
+                        <span class="menu-note">* Designs are charged per nail</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Repositioned CTA Button Post-Pricelist Review -->
+            <div style="margin-top: 50px;">
+                <a href="#booking" class="cta-button">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aesthetic Showcase Collections -->
+    <section class="section-padding" id="shop">
+        <span class="section-tag" style="text-align: center; display: block; margin-bottom: 50px;">The Sculptural Gallery</span>
+        <div class="cat-grid">
+            <div class="cat-item">
+                <img src="WhatsApp Image 2026-05-13 at 13.40.52.jpeg" class="cat-img">
+                <div class="cat-label">
+                    <h3>The Nude Palette</h3>
+                </div>
+            </div>
+            <div class="cat-item">
+                <img src="WhatsApp Image 2026-07-20 at 14.30.39.jpeg" class="cat-img">
+                <div class="cat-label">
+                    <h3>Sculpted Gel</h3>
+                </div>
+            </div>
+            <div class="cat-item">
+                <img src="WhatsApp Image 2026-07-20 at 14.30.40.jpeg" class="cat-img">
+                <div class="cat-label">
+                    <h3>Artisan Designs</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter/Inquiry -->
+    <section class="newsletter" id="newsletter">
+        <div class="reveal">
+            <span class="section-tag">STAY INSPIRED</span>
+            <h2>Join the Inner Circle</h2>
+            <p>Sign up to receive private updates on new collections and early seasonal bookings.</p>
+            <div class="input-group">
+                <input type="email" placeholder="YOUR EMAIL ADDRESS">
+                <button>SIGN UP</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-[#050505] pt-32 pb-12 px-[8%] overflow-hidden border-t border-white/5">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/[0.01] blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+
+        <div class="footer-logo condensed-title">Aurora</div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 py-16 border-y border-white/5">
+            <div>
+                <h4>Collections</h4>
+                <ul class="space-y-4">
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Bridal Sets</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Assistance</h4>
+                <ul class="space-y-4">
+                    <li><a href="#">Booking Guide</a></li>
+                    <li><a href="javascript:void(0)" onclick="openPolicyModal()">Salon Policies</a></li>
+                    <li><a href="#">Contact Desk</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Social</h4>
+                <ul class="space-y-4">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-links">
+                <span>Privacy Policy</span>
+                <span>Terms of Service</span>
+            </div>
+
+            <div class="copyright-text">
+                © 2026 Aurora • THE ARCHITECTS OF BEAUTY
+            </div>
+
+            <div class="location-tag">
+                <div class="line"></div>
+                <span class="location-text">Pretoria, ZA</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+
+            // Navbar behavior
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        };
+
+        // 2. Interactive Menu Segment Category Switcher (Bouncy iOS Transition)
+        function switchCategory(event, categoryId) {
+            // Remove active classes
+            const tabs = document.querySelectorAll('.segment-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const contents = document.querySelectorAll('.menu-category-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+                content.style.display = 'none';
+                content.style.opacity = '0';
+            });
+
+            // Set current active tab
+            event.currentTarget.classList.add('active');
+
+            // Find target element
+            const activeContent = document.getElementById(categoryId);
+            activeContent.style.display = 'grid';
+            
+            // GSAP fluid bouncy transition for iOS feel
+            gsap.fromTo(activeContent, 
+                { opacity: 0, y: 15 },
+                { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }
+            );
+            activeContent.classList.add('active');
+        }
+
+        // 3. GSAP ScrollReveal & Registering Plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 4. Category Hover Scale Effects
+        const catItems = document.querySelectorAll('.cat-item');
+        catItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                gsap.to(item.querySelector('.cat-img'), { scale: 1.05, duration: 1.2, ease: "power2.out" });
+            });
+            item.addEventListener('mouseleave', () => {
+                gsap.to(item.querySelector('.cat-img'), { scale: 1, duration: 1.2, ease: "power2.out" });
+            });
+        });
+
+        // 5. Luxury Parallax Scrolling Effect (Background)
+        gsap.to(".hero-img", {
+            yPercent: 12,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero",
+                scrub: true
+            }, 
+        });
+
+        // 6. Luxury Pop-up Modal Controls (On-Entry Trigger & State Handlers)
+        window.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('policyModal');
+            document.body.classList.add('modal-active');
+            modal.style.visibility = 'visible';
+            
+            gsap.to(modal, {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power3.out"
+            });
+        });
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policyModal');
+            document.body.classList.remove('modal-active');
+            
+            gsap.to(modal, {
+                opacity: 0,
+                duration: 0.4,
+                ease: "power3.inOut",
+                onComplete: () => {
+                    modal.style.visibility = 'hidden';
+                }
+            });
+        }
+
+        function openPolicyModal() {
+            const modal = document.getElementById('policyModal');
+            document.body.classList.add('modal-active');
+            modal.style.visibility = 'visible';
+            
+            gsap.to(modal, {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power3.out"
+            });
+        }
+
+    </script>
+</body>
+</html>
